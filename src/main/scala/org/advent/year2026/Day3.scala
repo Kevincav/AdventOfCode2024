@@ -1,6 +1,6 @@
 package org.advent.year2026
 
-import org.advent.utils.{Graph, Position, Problem}
+import org.advent.utils.{Graph, Problem}
 
 object Day3 extends Problem[Graph](2026, 3) {
   override def setup(input: List[String]): Graph = Graph(input)
