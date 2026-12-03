@@ -7,10 +7,10 @@ object Day3 extends Problem[Graph](2026, 3) {
 
   override def solution1(graph: Graph): Long = {
     val nodes = graph.findAll('#').groupMap(_.x)(identity)
-    val matrices = nodes.flatMap(_._2.tails.flatMap {
+    val matrices = nodes.flatMap { case (row, edges) => edges.tails.flatMap {
       case Nil => Nil
       case x :: xs => xs.map(position => x.buildMatrix(position.y - x.y))
-    })
+    } }
     matrices.count(_.forall(graph.get(_).contains('#')))
   }
 
