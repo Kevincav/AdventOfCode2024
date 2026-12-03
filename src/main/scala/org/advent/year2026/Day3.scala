@@ -7,9 +7,9 @@ object Day3 extends Problem[Graph](2026, 3) {
 
   override def solution1(graph: Graph): Long = {
     val nodes = graph.findAll('#').groupMap(_.x)(identity)
-    val corners = nodes.flatMap(_._2.tails.withFilter(_.nonEmpty).flatMap(list =>
-      list.tail.map(position => list.head.buildMatrix(position.y - list.head.y))))
-    corners.count(_.forall(position => graph.get(position).contains('#')))
+    val corners = nodes.flatMap { case (_, tail) => tail.tails.filter(_.nonEmpty) }
+    val matrices = corners.flatMap(list => list.tail.map(position => list.head.buildMatrix(position.y - list.head.y)))
+    matrices.count(_.forall(graph.get(_).contains('#')))
   }
 
   override def solution2(graph: Graph): Long = 0
