@@ -27,6 +27,7 @@ case class Position(x: Int, y: Int) {
   def sum: Int = x + y
   def max: Int = math.max(x, y)
   def min(position: Position): Position = Position(math.min(x, position.x), math.min(y, position.y))
+  def buildMatrix(next: Int): List[Position] = List(this, this + Position(0, next), this + Position(next, 0), this + Position(next, next))
 }
 
 sealed trait Direction {
@@ -69,6 +70,7 @@ case class Graph(input: List[String]) {
   def apply(i: Int): Array[Char] = graph(i)
   def apply(i: Int, j: Int): Char = graph(i)(j)
   def apply(position: Position): Char = graph(position.x)(position.y)
+  def get(position: Position): Option[Char] = if (this.checkBounds(position)) Some(this(position)) else None
   def update(position: Position, value: Char): Unit = graph(position.x)(position.y) = value
   def checkBounds(position: Position): Boolean = graph.isDefinedAt(position.x) && graph(position.x).isDefinedAt(position.y)
   def findAll(target: Char): List[Position] =
