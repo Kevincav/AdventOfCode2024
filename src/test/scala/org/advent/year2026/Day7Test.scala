@@ -22,7 +22,7 @@ class Day7Test extends AnyFunSuite with Matchers {
   test("Day 7 Part 2") {
     val data = s"""|""".stripMargin.split("\n").toList
 
-    Day7.solution2(Day7.setup(data)) shouldBe Position(0, 0)
+    Day7.solution2(Day7.setup(data)) shouldBe None
   }
 
   test("Run Day 7") {
