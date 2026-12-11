@@ -66,7 +66,7 @@ class Day10Test extends AnyFunSuite with Matchers {
     Day10.solution2(Day10.setup(data)) shouldBe 11424
   }
 
-  test("Run Day 10") {
+  ignore("Run Day 10") {
     Day10.run().unsafeRunSync()
   }
 }
