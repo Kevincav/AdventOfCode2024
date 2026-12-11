@@ -68,18 +68,23 @@ case class Robot(position: Position, direction: Direction, weight: Long = 0) {
   def stepEast(): Robot = this.copy(position = position + Position(0, 1)).moveForward()
 }
 
-case class Graph(input: List[String]) {
+case class Graph(input: List[String], wall: Char = '#') {
   val graph: Array[Array[Char]] = input.map(_.toArray).toArray
   def apply(): Array[Array[Char]] = graph
   def apply(i: Int): Array[Char] = graph(i)
   def apply(i: Int, j: Int): Char = graph(i)(j)
   def apply(position: Position): Char = graph(position.x)(position.y)
   def get(position: Position): Option[Char] = if (this.checkBounds(position)) Some(this(position)) else None
+  def getOrWall(position: Position): Char = this.get(position).getOrElse(wall)
   def update(position: Position, value: Char): Unit = graph(position.x)(position.y) = value
   def checkBounds(position: Position): Boolean = graph.isDefinedAt(position.x) && graph(position.x).isDefinedAt(position.y)
+  def checkBoundsAndWall(position: Position): Boolean = getOrWall(position) != wall
   def findAll(target: Char): List[Position] =
     graph.zipWithIndex.flatMap((row, i) => row.zipWithIndex.withFilter(_._1 == target).map((_, j) => Position(i, j))).toList
   def length: Position = Position(graph.length, graph.last.length)
+  def indices: List[Position] = input.indices.flatMap(i => input(i).indices.map(Position(i, _))).toList
+  def mapIndices(list: List[Position])(f: (Graph, Position, Position) => Position): Map[(Position, Position), Position] =
+    (for (a <- indices; b <- list) yield (a, b) -> f(this, a, b)).toMap
   override def toString: String = "." ++ graph.indices.map(_ % 10).mkString ++ "\n" ++
     graph.map(_.mkString).zipWithIndex.map((a, b) => (b % 10).toString ++ a).mkString("\n")
 }
